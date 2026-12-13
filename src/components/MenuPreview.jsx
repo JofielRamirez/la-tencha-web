@@ -49,8 +49,8 @@ function MenuCard({ item }) {
 
 export default function MenuPreview() {
   return (
-    <section id="menu" aria-labelledby="menu-titulo" className="bg-white py-20 sm:py-28">
-      <div className="mx-auto max-w-6xl px-5 sm:px-6">
+    <section id="menu" aria-labelledby="menu-titulo" className="seccion bg-white">
+      <div className="contenedor">
         <SectionTitle
           id="menu-titulo"
           eyebrow="Menú"

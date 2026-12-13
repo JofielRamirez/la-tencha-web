@@ -21,30 +21,30 @@ function LoteriaCard({ event, index }) {
       >
         <div className="flex flex-col rounded-xl border-[3px] border-noche bg-white p-3">
           <div className="flex items-center justify-between">
-            <span className="font-display text-3xl leading-none">{event.number}</span>
-            <span className="rounded-full bg-noche px-2.5 py-0.5 text-xs font-extrabold tracking-widest text-crema uppercase">
+            <span className="font-display text-h3 leading-none">{event.number}</span>
+            <span className="rounded-full bg-noche px-2.5 py-0.5 text-eyebrow font-extrabold tracking-widest text-crema uppercase">
               {event.type}
             </span>
           </div>
 
           <p
-            className={`relative mt-3 flex aspect-[4/3] flex-col items-center justify-center rounded-lg border-2 border-noche ${event.color}`}
+            className={`relative mt-3 flex aspect-[2/1] flex-col items-center justify-center rounded-lg border-2 border-noche ${event.color}`}
           >
             <Icon aria-hidden="true" className="absolute top-2.5 left-2.5 size-5" />
             <Icon aria-hidden="true" className="absolute right-2.5 bottom-2.5 size-5 rotate-180" />
             <span className="sr-only">Fecha de ejemplo: </span>
-            <span className="font-display text-7xl leading-none">{event.day}</span>
-            <span className="font-display text-2xl tracking-widest uppercase">{event.month}</span>
-            <span className="text-sm font-bold">{event.weekday}</span>
+            <span className="font-display text-display">{event.day}</span>
+            <span className="font-display text-h3 tracking-widest uppercase">{event.month}</span>
+            <span className="text-small font-bold">{event.weekday}</span>
           </p>
 
-          <h3 className="mt-3 rounded-md border-2 border-noche py-2 text-center text-xl tracking-wider uppercase">
+          <h3 className="mt-3 rounded-md border-2 border-noche py-[0.4em] text-center text-h3 tracking-wider uppercase">
             {event.title}
           </h3>
         </div>
 
-        <p className="mt-4 flex-1 px-1 text-sm leading-relaxed text-madera">{event.description}</p>
-        <Button variant="outline" size="sm" icon={Info} className="mt-4 self-start text-noche">
+        <p className="mt-3 flex-1 px-1 text-small text-madera">{event.description}</p>
+        <Button variant="outline" size="sm" icon={Info} className="mt-3 self-start text-noche">
           Más información
         </Button>
       </article>
@@ -57,10 +57,10 @@ export default function Events() {
     <section
       id="eventos"
       aria-labelledby="eventos-titulo"
-      className="on-dark relative bg-rosa-profundo py-20 sm:py-28"
+      className="on-dark seccion relative bg-rosa-profundo"
       style={{ backgroundImage: pattern, backgroundSize: '64px 64px' }}
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-6">
+      <div className="contenedor">
         <SectionTitle
           id="eventos-titulo"
           tone="dark"
@@ -69,7 +69,7 @@ export default function Events() {
           subtitle="Fechas, eventos y promociones de ejemplo, presentados como cartas de lotería."
         />
 
-        <ul className="mt-14 grid gap-10 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3">
+        <ul className="mt-[clamp(2rem,5vh,3.5rem)] grid gap-[clamp(1.5rem,2.5vw,2.5rem)] sm:grid-cols-2 lg:grid-cols-3">
           {events.map((event, i) => (
             <LoteriaCard key={event.id} event={event} index={i} />
           ))}

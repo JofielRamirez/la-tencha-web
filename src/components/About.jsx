@@ -10,8 +10,8 @@ const HIGHLIGHTS = [
 
 export default function About() {
   return (
-    <section id="nosotros" aria-labelledby="nosotros-titulo" className="bg-crema py-20 sm:py-28">
-      <div className="mx-auto grid max-w-6xl items-center gap-16 px-5 sm:px-6 md:grid-cols-[1.1fr_1fr] md:gap-12 lg:gap-20">
+    <section id="nosotros" aria-labelledby="nosotros-titulo" className="seccion bg-crema">
+      <div className="contenedor grid items-center gap-[clamp(2.5rem,5vw,5rem)] md:grid-cols-[55fr_45fr]">
         <div className="flex flex-col gap-6">
           <SectionTitle
             id="nosotros-titulo"

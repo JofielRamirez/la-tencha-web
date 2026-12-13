@@ -17,7 +17,7 @@ function InfoCard({ icon: Icon, title, iconColor, children }) {
         <Icon aria-hidden="true" className="size-6" />
       </span>
       <div>
-        <h3 className="text-xl tracking-wide text-noche">{title}</h3>
+        <h3 className="text-h3 tracking-wide text-noche">{title}</h3>
         <div className="mt-1 text-madera">{children}</div>
       </div>
     </div>
@@ -27,7 +27,7 @@ function InfoCard({ icon: Icon, title, iconColor, children }) {
 /** Espacio para el mapa embebido, con un patrón de calles hecho en CSS. */
 function MapPlaceholder() {
   return (
-    <div className="relative flex min-h-80 flex-col items-center justify-center overflow-hidden rounded-[2rem] border-4 border-dashed border-madera/30 bg-azul-cielo/25 p-6 text-center md:min-h-full">
+    <div className="relative flex min-h-[20rem] flex-col items-center justify-center overflow-hidden rounded-[2rem] border-4 border-dashed border-madera/30 bg-azul-cielo/25 p-6 text-center md:min-h-full">
       <div
         aria-hidden="true"
         className="absolute inset-0 opacity-60"
@@ -40,8 +40,8 @@ function MapPlaceholder() {
       <span className="relative grid size-16 animate-bounce place-items-center rounded-full rounded-br-none bg-rosa-profundo text-white shadow-lg [animation-duration:2s]">
         <MapPin aria-hidden="true" className="size-8" />
       </span>
-      <p className="relative mt-5 font-display text-2xl tracking-wide text-noche">Aquí irá el mapa</p>
-      <p className="relative mt-1 rounded-full bg-crema/90 px-3 py-1 text-sm font-bold text-madera">
+      <p className="relative mt-5 font-display text-h3 tracking-wide text-noche">Aquí irá el mapa</p>
+      <p className="relative mt-1 rounded-full bg-crema/90 px-3 py-1 text-small font-bold text-madera">
         Mapa embebido · por agregar
       </p>
       <Button variant="secondary" icon={Navigation} className="relative mt-6">
@@ -53,8 +53,8 @@ function MapPlaceholder() {
 
 export default function Contact() {
   return (
-    <section id="contacto" aria-labelledby="contacto-titulo" className="bg-crema py-20 sm:py-28">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 sm:px-6 md:grid-cols-2 lg:gap-16">
+    <section id="contacto" aria-labelledby="contacto-titulo" className="seccion bg-crema">
+      <div className="contenedor grid gap-[clamp(2rem,4vw,4rem)] md:grid-cols-2">
         <div className="flex flex-col gap-5">
           <SectionTitle
             id="contacto-titulo"
@@ -81,7 +81,7 @@ export default function Contact() {
                 </div>
               ))}
             </dl>
-            <p className="mt-2 text-sm font-semibold text-rosa-profundo">Horario por confirmar</p>
+            <p className="mt-2 text-small font-semibold text-rosa-profundo">Horario por confirmar</p>
           </InfoCard>
 
           <div className="grid gap-3 pt-2 sm:grid-cols-2">

@@ -9,13 +9,13 @@ export default function SectionTitle({ id, eyebrow, title, subtitle, tone = 'lig
   const alignment = align === 'center' ? 'items-center text-center mx-auto' : 'items-start text-left'
 
   return (
-    <div className={`flex max-w-2xl flex-col gap-3 ${alignment}`}>
+    <div className={`flex max-w-[48rem] flex-col gap-[clamp(0.5rem,1.2vh,0.85rem)] ${alignment}`}>
       {eyebrow && (
-        <p className="rounded-full bg-amarillo px-3 py-1 text-xs font-extrabold tracking-[0.18em] text-noche uppercase">
+        <p className="rounded-full bg-amarillo px-3 py-1 text-eyebrow font-extrabold tracking-[0.18em] text-noche uppercase">
           {eyebrow}
         </p>
       )}
-      <h2 id={id} className={`text-4xl leading-tight sm:text-5xl ${isDark ? 'text-crema' : 'text-rosa-profundo'}`}>
+      <h2 id={id} className={`text-h2 ${isDark ? 'text-crema' : 'text-rosa-profundo'}`}>
         {title}
       </h2>
       <span aria-hidden="true" className="flex gap-1.5">
@@ -24,7 +24,7 @@ export default function SectionTitle({ id, eyebrow, title, subtitle, tone = 'lig
         ))}
       </span>
       {subtitle && (
-        <p className={`text-lg leading-relaxed ${isDark ? 'text-crema/90' : 'text-madera'}`}>{subtitle}</p>
+        <p className={`max-w-[60ch] text-lead ${isDark ? 'text-crema/90' : 'text-madera'}`}>{subtitle}</p>
       )}
     </div>
   )

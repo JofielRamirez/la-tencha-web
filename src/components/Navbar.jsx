@@ -37,9 +37,9 @@ export default function Navbar() {
         solid ? 'bg-noche/95 shadow-[0_2px_0_0_var(--color-rosa-mexicano)] backdrop-blur' : 'bg-transparent'
       }`}
     >
-      <nav aria-label="Principal" className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:h-20">
+      <nav aria-label="Principal" className="contenedor flex h-16 items-center justify-between gap-4 lg:h-20">
         <a href="#inicio" className="shrink-0 rounded-lg" onClick={() => setOpen(false)}>
-          <Logo className="text-3xl lg:text-4xl" />
+          <Logo className="text-logo" />
         </a>
 
         <ul className="hidden items-center gap-1 lg:flex">
@@ -47,7 +47,7 @@ export default function Navbar() {
             <li key={link.id}>
               <a
                 href={`#${link.id}`}
-                className="rounded-full px-3 py-2 font-bold text-crema transition-colors hover:bg-crema/10 hover:text-amarillo"
+                className="rounded-full px-[0.8em] py-[0.5em] text-btn font-bold text-crema transition-colors hover:bg-crema/10 hover:text-amarillo"
               >
                 {link.label}
               </a>
@@ -56,7 +56,7 @@ export default function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2">
-          <Button size="sm" icon={CalendarCheck} className="lg:px-5 lg:py-2.5 lg:text-base">
+          <Button size="sm" icon={CalendarCheck} className="lg:text-btn">
             Reservar
           </Button>
           <button
@@ -73,13 +73,13 @@ export default function Navbar() {
       </nav>
 
       <div id="menu-movil" hidden={!open} className="border-t border-crema/15 bg-noche lg:hidden">
-        <ul className="mx-auto flex max-w-7xl flex-col px-4 py-3 sm:px-6">
+        <ul className="contenedor flex flex-col py-3">
           {navLinks.map((link) => (
             <li key={link.id}>
               <a
                 href={`#${link.id}`}
                 onClick={() => setOpen(false)}
-                className="block rounded-xl px-3 py-3 font-display text-2xl tracking-wide text-crema transition-colors hover:bg-crema/10 hover:text-amarillo"
+                className="block rounded-xl px-3 py-3 font-display text-h3 tracking-wide text-crema transition-colors hover:bg-crema/10 hover:text-amarillo"
               >
                 {link.label}
               </a>

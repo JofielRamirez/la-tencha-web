@@ -46,14 +46,14 @@ export default function Hero() {
 
       <PapelPicado className="mt-16 lg:mt-20" />
 
-      <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-5 pt-8 pb-28 text-center sm:px-6">
+      <div className="contenedor flex flex-1 flex-col items-center justify-center pt-8 pb-28 text-center">
         <p className="mb-5 inline-flex items-center gap-2 rounded-full bg-noche/60 px-4 py-1.5 text-sm font-bold tracking-wide ring-1 ring-crema/30 backdrop-blur-sm">
           <MapPin aria-hidden="true" className="size-4 text-amarillo" />
           Tecate, Baja California
         </p>
 
         <h1 id="inicio-titulo" className="drop-shadow-[0_6px_18px_rgb(28_16_38/0.55)]">
-          <Logo className="text-[clamp(3.75rem,17vw,9.5rem)]" />
+          <Logo className="text-hero" />
         </h1>
 
         <p className="mt-6 max-w-xl text-lg leading-relaxed text-crema sm:text-xl">

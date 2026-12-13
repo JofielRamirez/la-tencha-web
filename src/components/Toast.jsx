@@ -37,7 +37,7 @@ export default function ToastProvider({ children }) {
             <span className="grid size-9 place-items-center rounded-full bg-amarillo text-noche">
               <PartyPopper aria-hidden="true" className="size-5" />
             </span>
-            <span className="font-display text-lg tracking-wide">{toast.message}</span>
+            <span className="font-display text-lead tracking-wide">{toast.message}</span>
           </div>
         )}
       </div>

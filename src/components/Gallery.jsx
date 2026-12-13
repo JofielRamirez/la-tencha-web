@@ -46,8 +46,8 @@ function GalleryTile({ item }) {
 
 export default function Gallery() {
   return (
-    <section id="galeria" aria-labelledby="galeria-titulo" className="bg-crema py-20 sm:py-28">
-      <div className="mx-auto max-w-6xl px-5 sm:px-6">
+    <section id="galeria" aria-labelledby="galeria-titulo" className="seccion bg-crema">
+      <div className="contenedor">
         <SectionTitle
           id="galeria-titulo"
           eyebrow="Galería"
@@ -55,7 +55,7 @@ export default function Gallery() {
           subtitle="Espacios listos para las fotos del lugar, la comida y los eventos."
         />
 
-        <ul className="mt-12 grid grid-flow-dense auto-rows-[9rem] grid-cols-2 gap-3 sm:auto-rows-[11rem] sm:gap-4 md:grid-cols-4 lg:auto-rows-[13rem]">
+        <ul className="mt-12 grid w-full grid-flow-dense auto-rows-[9rem] grid-cols-2 gap-3 sm:auto-rows-[11rem] sm:gap-4 md:grid-cols-4 lg:auto-rows-[13rem]">
           {galleryItems.map((item) => (
             <GalleryTile key={item.id} item={item} />
           ))}

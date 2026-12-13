@@ -15,16 +15,17 @@ const VARIANTS = {
 }
 
 const SIZES = {
-  sm: 'px-4 py-2 text-sm',
-  md: 'px-6 py-3 text-base',
-  lg: 'px-7 py-3.5 text-lg',
+  sm: 'px-[1em] py-[0.55em] text-small',
+  md: 'px-[1.5em] py-[0.8em] text-btn',
+  lg: 'px-[1.6em] py-[0.85em] text-lead',
   // Solo ícono: requiere aria-label
   icon: 'size-12 p-0',
 }
 
 /**
  * Botón único del sitio con variantes primary, secondary y outline.
- * En esta propuesta visual, si no recibe onClick muestra el toast "Próximamente 🌮".
+ * - Con `href` se dibuja como enlace (p. ej. para llevar a una sección).
+ * - Sin `href` ni `onClick` muestra el toast "Próximamente 🌮" (función aún no disponible).
  */
 export default function Button({
   variant = 'primary',
@@ -33,19 +34,29 @@ export default function Button({
   className = '',
   children,
   onClick,
+  href,
   ...rest
 }) {
   const showToast = useToast()
+  const classes = `${BASE} ${VARIANTS[variant]} ${SIZES[size]} ${className}`
+  const content = (
+    <>
+      {Icon && <Icon aria-hidden="true" className="size-[1.25em] shrink-0" />}
+      {children}
+    </>
+  )
+
+  if (href) {
+    return (
+      <a href={href} className={classes} onClick={onClick} {...rest}>
+        {content}
+      </a>
+    )
+  }
 
   return (
-    <button
-      type="button"
-      className={`${BASE} ${VARIANTS[variant]} ${SIZES[size]} ${className}`}
-      onClick={onClick ?? (() => showToast())}
-      {...rest}
-    >
-      {Icon && <Icon aria-hidden="true" className="size-5 shrink-0" />}
-      {children}
+    <button type="button" className={classes} onClick={onClick ?? (() => showToast())} {...rest}>
+      {content}
     </button>
   )
 }
