@@ -1,5 +1,7 @@
+import About from './components/About'
 import Hero from './components/Hero'
 import Navbar from './components/Navbar'
+import Talavera from './components/Talavera'
 import ToastProvider from './components/Toast'
 
 export default function App() {
@@ -14,7 +16,8 @@ export default function App() {
       <Navbar />
       <main id="contenido">
         <Hero />
-        <div className="h-[120vh]" />
+        <About />
+        <Talavera />
       </main>
     </ToastProvider>
   )
