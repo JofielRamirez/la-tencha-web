@@ -1,7 +1,9 @@
+import ToastProvider from './components/Toast'
+
 export default function App() {
   return (
-    <main>
-      <h1>La Tencha</h1>
-    </main>
+    <ToastProvider>
+      <main id="contenido" />
+    </ToastProvider>
   )
 }
