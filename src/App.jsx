@@ -1,3 +1,4 @@
+import Hero from './components/Hero'
 import Navbar from './components/Navbar'
 import ToastProvider from './components/Toast'
 
@@ -11,7 +12,10 @@ export default function App() {
         Saltar al contenido
       </a>
       <Navbar />
-      <main id="contenido" className="min-h-[200vh] bg-noche" />
+      <main id="contenido">
+        <Hero />
+        <div className="h-[120vh]" />
+      </main>
     </ToastProvider>
   )
 }
