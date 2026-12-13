@@ -14,7 +14,8 @@ function LoteriaCard({ event, index }) {
   const Icon = ICONS[event.icon] ?? CalendarDays
 
   return (
-    <li>
+    // En tablet (2 columnas) la última carta impar se centra
+    <li className="sm:odd:last:col-span-2 sm:odd:last:mx-auto sm:odd:last:w-[calc(50%-1rem)] lg:odd:last:col-span-1 lg:odd:last:mx-0 lg:odd:last:w-auto">
       <article
         className={`on-light flex h-full flex-col rounded-2xl bg-crema p-3 text-noche shadow-[0_10px_0_0_rgb(28_16_38/0.35)] transition-transform duration-200 hover:rotate-0 hover:-translate-y-1 ${TILTS[index % TILTS.length]}`}
       >

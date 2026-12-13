@@ -25,9 +25,9 @@ export default function About() {
             puede esperar al visitarlo. El texto definitivo lo proporcionará el cliente.
           </p>
 
-          <ul className="grid gap-3 sm:grid-cols-3">
+          <ul className="grid gap-3 sm:grid-cols-3 md:grid-cols-1 lg:grid-cols-3">
             {HIGHLIGHTS.map(({ icon: Icon, title, text, color }) => (
-              <li key={title} className="flex items-start gap-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-madera/10 sm:flex-col">
+              <li key={title} className="flex items-start gap-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-madera/10 sm:flex-col md:flex-row lg:flex-col">
                 <span className={`grid size-10 shrink-0 place-items-center rounded-xl ${color}`}>
                   <Icon aria-hidden="true" className="size-5" />
                 </span>

@@ -73,11 +73,11 @@ export default function Contact() {
           </InfoCard>
 
           <InfoCard icon={Clock} title="Horario" iconColor="bg-amarillo text-noche">
-            <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
+            <dl className="grid gap-x-4 gap-y-1 min-[400px]:grid-cols-[auto_1fr]">
               {SCHEDULE.map((row) => (
                 <div key={row.days} className="contents">
                   <dt className="font-semibold">{row.days}</dt>
-                  <dd>{row.hours}</dd>
+                  <dd className="whitespace-nowrap">{row.hours}</dd>
                 </div>
               ))}
             </dl>

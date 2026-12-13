@@ -35,7 +35,7 @@ function GalleryTile({ item }) {
         <span aria-hidden="true" className="relative font-display text-xl tracking-wide sm:text-2xl">
           {item.label}
         </span>
-        <span aria-hidden="true" className="relative inline-flex items-center gap-1 rounded-full bg-noche/75 px-2.5 py-1 text-xs font-bold text-crema">
+        <span aria-hidden="true" className="relative inline-flex items-center gap-1 rounded-full bg-noche/75 px-2.5 py-1 text-xs font-bold whitespace-nowrap text-crema">
           <Camera className="size-3.5" />
           Foto por reemplazar
         </span>

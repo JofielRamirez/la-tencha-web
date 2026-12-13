@@ -56,7 +56,7 @@ export default function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2">
-          <Button size="sm" icon={CalendarCheck} className="hidden sm:inline-flex lg:px-5 lg:py-2.5 lg:text-base">
+          <Button size="sm" icon={CalendarCheck} className="lg:px-5 lg:py-2.5 lg:text-base">
             Reservar
           </Button>
           <button
@@ -85,11 +85,6 @@ export default function Navbar() {
               </a>
             </li>
           ))}
-          <li className="mt-2 pb-2 sm:hidden">
-            <Button icon={CalendarCheck} className="w-full">
-              Reservar
-            </Button>
-          </li>
         </ul>
       </div>
     </header>
