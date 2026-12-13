@@ -36,3 +36,20 @@ export const paginasCarta = cartaCompleta.map((pagina, i) => ({
   width: medidas[pagina.src][0],
   height: medidas[pagina.src][1],
 }))
+
+// Encuadre (object-position) de cada foto cuando se recorta en una celda o tarjeta,
+// para que se vea el plato o el trago y no un fondo vacío.
+export const encuadres = {
+  [fotos.fachada]: '50% 42%',
+  [fotos.botana]: '50% 68%',
+  [fotos.quesoFundido]: '62% 80%',
+  [fotos.barra]: '60% 66%',
+  [fotos.servicio]: '46% 58%',
+  [fotos.coctel]: '48% 58%',
+}
+
+// Datos completos de una foto para <img> y para el visor
+export function foto(src, titulo) {
+  const [width, height] = medidas[src]
+  return { src, titulo, alt: alts[src], width, height, objectPosition: encuadres[src] }
+}
