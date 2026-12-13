@@ -92,6 +92,11 @@
     outline-color: var(--color-amarillo);
   }
 
+  /* Tarjetas claras dentro de secciones oscuras */
+  .on-dark .on-light :focus-visible {
+    outline-color: var(--color-morado);
+  }
+
   ::selection {
     background: var(--color-amarillo);
     color: var(--color-noche);

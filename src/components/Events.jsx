@@ -1,0 +1,79 @@
+import { CalendarDays, Info, Music, PartyPopper, Tag } from 'lucide-react'
+import { events } from '../data/events'
+import { palette, talavera } from '../styles/palette'
+import Button from './Button'
+import SectionTitle from './SectionTitle'
+
+const ICONS = { music: Music, tag: Tag, party: PartyPopper }
+const TILTS = ['sm:-rotate-2', 'sm:rotate-1', 'sm:-rotate-1']
+
+const pattern = talavera({ base: 'none', esquinas: palette.crema, petalos: palette.amarillo, centro: palette.crema, rombos: palette.crema, opacidad: 0.12 })
+
+/** Tarjeta de fecha con estilo de carta de lotería: número, imagen central y nombre abajo. */
+function LoteriaCard({ event, index }) {
+  const Icon = ICONS[event.icon] ?? CalendarDays
+
+  return (
+    <li>
+      <article
+        className={`on-light flex h-full flex-col rounded-2xl bg-crema p-3 text-noche shadow-[0_10px_0_0_rgb(28_16_38/0.35)] transition-transform duration-200 hover:rotate-0 hover:-translate-y-1 ${TILTS[index % TILTS.length]}`}
+      >
+        <div className="flex flex-col rounded-xl border-[3px] border-noche bg-white p-3">
+          <div className="flex items-center justify-between">
+            <span className="font-display text-3xl leading-none">{event.number}</span>
+            <span className="rounded-full bg-noche px-2.5 py-0.5 text-xs font-extrabold tracking-widest text-crema uppercase">
+              {event.type}
+            </span>
+          </div>
+
+          <p
+            className={`relative mt-3 flex aspect-[4/3] flex-col items-center justify-center rounded-lg border-2 border-noche ${event.color}`}
+          >
+            <Icon aria-hidden="true" className="absolute top-2.5 left-2.5 size-5" />
+            <Icon aria-hidden="true" className="absolute right-2.5 bottom-2.5 size-5 rotate-180" />
+            <span className="sr-only">Fecha de ejemplo: </span>
+            <span className="font-display text-7xl leading-none">{event.day}</span>
+            <span className="font-display text-2xl tracking-widest uppercase">{event.month}</span>
+            <span className="text-sm font-bold">{event.weekday}</span>
+          </p>
+
+          <h3 className="mt-3 rounded-md border-2 border-noche py-2 text-center text-xl tracking-wider uppercase">
+            {event.title}
+          </h3>
+        </div>
+
+        <p className="mt-4 flex-1 px-1 text-sm leading-relaxed text-madera">{event.description}</p>
+        <Button variant="outline" size="sm" icon={Info} className="mt-4 self-start text-noche">
+          Más información
+        </Button>
+      </article>
+    </li>
+  )
+}
+
+export default function Events() {
+  return (
+    <section
+      id="eventos"
+      aria-labelledby="eventos-titulo"
+      className="on-dark relative bg-rosa-profundo py-20 sm:py-28"
+      style={{ backgroundImage: pattern, backgroundSize: '64px 64px' }}
+    >
+      <div className="mx-auto max-w-6xl px-5 sm:px-6">
+        <SectionTitle
+          id="eventos-titulo"
+          tone="dark"
+          eyebrow="Eventos y promos"
+          title="¡Échale un ojo al calendario!"
+          subtitle="Fechas, eventos y promociones de ejemplo, presentados como cartas de lotería."
+        />
+
+        <ul className="mt-14 grid gap-10 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3">
+          {events.map((event, i) => (
+            <LoteriaCard key={event.id} event={event} index={i} />
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}

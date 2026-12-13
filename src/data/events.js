@@ -1,0 +1,40 @@
+// Eventos y promociones de EJEMPLO. Reemplazar fechas, títulos y descripciones
+// con los reales (o conectar a una fuente de datos en una fase posterior).
+export const events = [
+  {
+    id: 'evento-1',
+    number: 1,
+    type: 'Evento',
+    day: '00',
+    month: 'Mes',
+    weekday: 'Día de la semana',
+    title: 'Evento de ejemplo',
+    description: 'Descripción de ejemplo: de qué trata, horario y si requiere reservación.',
+    color: 'bg-amarillo',
+    icon: 'music',
+  },
+  {
+    id: 'promo-1',
+    number: 2,
+    type: 'Promo',
+    day: '00',
+    month: 'Mes',
+    weekday: 'Día de la semana',
+    title: 'Promoción de ejemplo',
+    description: 'Descripción de ejemplo: en qué consiste la promoción y sus condiciones.',
+    color: 'bg-turquesa',
+    icon: 'tag',
+  },
+  {
+    id: 'evento-2',
+    number: 3,
+    type: 'Evento',
+    day: '00',
+    month: 'Mes',
+    weekday: 'Día de la semana',
+    title: 'Noche de ejemplo',
+    description: 'Descripción de ejemplo: actividad especial, invitados o temática de la noche.',
+    color: 'bg-azul-cielo',
+    icon: 'party',
+  },
+]

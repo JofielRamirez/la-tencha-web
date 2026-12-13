@@ -1,4 +1,5 @@
 import About from './components/About'
+import Events from './components/Events'
 import Gallery from './components/Gallery'
 import Hero from './components/Hero'
 import MenuPreview from './components/MenuPreview'
@@ -23,6 +24,7 @@ export default function App() {
         <MenuPreview />
         <Talavera />
         <Gallery />
+        <Events />
       </main>
     </ToastProvider>
   )
