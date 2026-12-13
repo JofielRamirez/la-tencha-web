@@ -1,4 +1,3 @@
-import { ImageIcon } from 'lucide-react'
 import { palette } from '../styles/palette'
 
 /** Barandal de herrería negra con volutas (SVG propio). */
@@ -44,31 +43,36 @@ function Maceton({ className = '' }) {
 
 /**
  * Tarjeta con forma de ventana en arco, como las de la fachada,
- * con balcón de herrería y macetones. El vidrio es un espacio para foto.
+ * con balcón de herrería y macetones. El vidrio muestra una foto real.
+ * El ancho se limita también por el alto de la ventana para que la sección quepa en pantalla.
  */
-export default function ArchWindow() {
+export default function ArchWindow({ src, alt, width, height, objectPosition = '50% 50%' }) {
   return (
-    <figure className="relative mx-auto w-full max-w-[20rem] sm:max-w-sm">
-      <div className="rounded-t-full bg-rosa-mexicano p-3 shadow-[0_24px_50px_-20px_rgb(74_44_29/0.6)] sm:p-4">
-        <div className="rounded-t-full bg-madera p-2.5">
-          <div className="relative aspect-[3/4] overflow-hidden rounded-t-full bg-linear-to-b from-azul-cielo via-amarillo to-naranja">
-            {/* Marco de madera: parteluces */}
-            <span aria-hidden="true" className="absolute inset-y-0 left-1/2 w-2.5 -translate-x-1/2 bg-madera" />
-            <span aria-hidden="true" className="absolute inset-x-0 top-[42%] h-2.5 bg-madera" />
-            <span aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_50%_70%,rgb(255_246_234/0.55),transparent_60%)]" />
-
-            <div className="absolute inset-x-4 bottom-8 flex flex-col items-center gap-1 rounded-2xl bg-crema/90 px-3 py-3 text-center text-madera shadow-md">
-              <ImageIcon aria-hidden="true" className="size-6" />
-              <span className="text-sm font-extrabold">Foto de ejemplo</span>
-              <span className="text-xs font-semibold">Interior o ventana · por reemplazar</span>
-            </div>
+    <figure className="relative mx-auto w-[min(100%,26rem,44svh)]">
+      <div className="rounded-t-full bg-rosa-mexicano p-[clamp(0.6rem,1.2vw,1rem)] shadow-[0_24px_50px_-20px_rgb(74_44_29/0.6)]">
+        <div className="rounded-t-full bg-madera p-[clamp(0.4rem,0.8vw,0.65rem)]">
+          <div className="relative aspect-[3/4] overflow-hidden rounded-t-full bg-noche">
+            <img
+              src={src}
+              alt={alt}
+              width={width}
+              height={height}
+              loading="lazy"
+              decoding="async"
+              className="size-full object-cover"
+              style={{ objectPosition }}
+            />
+            {/* Brillo cálido en el vidrio, sutil */}
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 bg-[radial-gradient(circle_at_30%_15%,rgb(255_246_234/0.18),transparent_45%)] shadow-[inset_0_0_2.5rem_rgb(28_16_38/0.55)]"
+            />
           </div>
         </div>
       </div>
       <Balcon />
-      <Maceton className="absolute -bottom-2 -left-8 w-14 sm:-left-12 sm:w-16" />
-      <Maceton className="absolute -right-8 -bottom-2 w-14 sm:-right-12 sm:w-16" />
-      <figcaption className="sr-only">Espacio reservado para una foto de La Tencha, enmarcado como ventana en arco.</figcaption>
+      <Maceton className="absolute -bottom-2 -left-[12%] w-[18%]" />
+      <Maceton className="absolute -right-[12%] -bottom-2 w-[18%]" />
     </figure>
   )
 }
