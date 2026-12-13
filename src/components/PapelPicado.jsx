@@ -71,9 +71,10 @@ function Cutouts({ variant }) {
  * Hilera de papel picado (SVG propio). Se mece suavemente;
  * la animación se apaga con prefers-reduced-motion.
  *
- * @param {boolean} inverted  Voltea la tira (banderitas hacia arriba), para el footer.
+ * @param {boolean} inverted         Voltea la tira (banderitas hacia arriba), para el footer.
+ * @param {string}  stringClassName  Color del cordón.
  */
-export default function PapelPicado({ count = 26, inverted = false, className = '' }) {
+export default function PapelPicado({ count = 26, inverted = false, className = '', stringClassName = 'bg-crema/80' }) {
   const uid = useId().replace(/[^\w-]/g, '')
 
   return (
@@ -81,7 +82,7 @@ export default function PapelPicado({ count = 26, inverted = false, className = 
       aria-hidden="true"
       className={`pointer-events-none relative overflow-hidden ${inverted ? 'rotate-180' : ''} ${className}`}
     >
-      <div className="absolute inset-x-0 top-0.5 h-0.5 bg-crema/80" />
+      <div className={`absolute inset-x-0 top-0.5 h-0.5 ${stringClassName}`} />
       <ul className="flex justify-center gap-1.5 sm:gap-2.5">
         {Array.from({ length: count }, (_, i) => {
           const variant = i % 3

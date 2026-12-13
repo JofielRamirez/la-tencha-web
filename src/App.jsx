@@ -1,6 +1,7 @@
 import About from './components/About'
 import Contact from './components/Contact'
 import Events from './components/Events'
+import Footer from './components/Footer'
 import Gallery from './components/Gallery'
 import Hero from './components/Hero'
 import MenuPreview from './components/MenuPreview'
@@ -28,6 +29,7 @@ export default function App() {
         <Events />
         <Contact />
       </main>
+      <Footer />
     </ToastProvider>
   )
 }

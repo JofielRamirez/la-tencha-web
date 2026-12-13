@@ -18,6 +18,8 @@ const SIZES = {
   sm: 'px-4 py-2 text-sm',
   md: 'px-6 py-3 text-base',
   lg: 'px-7 py-3.5 text-lg',
+  // Solo ícono: requiere aria-label
+  icon: 'size-12 p-0',
 }
 
 /**
