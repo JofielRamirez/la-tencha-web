@@ -1,50 +1,50 @@
-import { Camera, CupSoda, Flower2, Lamp, Music, Store, UtensilsCrossed } from 'lucide-react'
+import { useState } from 'react'
+import { Expand } from 'lucide-react'
 import { galleryItems } from '../data/gallery'
-import { palette, talavera } from '../styles/palette'
+import { foto } from '../data/imagenes'
 import SectionTitle from './SectionTitle'
+import Visor from './Visor'
 
-const ICONS = { store: Store, lamp: Lamp, utensils: UtensilsCrossed, cup: CupSoda, music: Music, flower: Flower2 }
+const fotosGaleria = galleryItems.map((item) => ({ ...item, ...foto(item.src, item.label) }))
 
-const pattern = talavera({ base: 'none', esquinas: palette.crema, petalos: palette.crema, centro: palette.crema, rombos: palette.crema, opacidad: 0.22 })
-
-function GalleryTile({ item }) {
-  const Icon = ICONS[item.icon] ?? Camera
-
-  // Cuando haya foto real, se muestra la imagen en lugar del espacio de color
-  if (item.src) {
-    return (
-      <li className={`overflow-hidden rounded-3xl ${item.span}`}>
-        <img src={item.src} alt={item.alt} loading="lazy" className="size-full object-cover" />
-      </li>
-    )
-  }
-
+function GalleryTile({ item, onOpen }) {
   return (
-    <li className={`group relative overflow-hidden rounded-3xl ${item.color} ${item.span}`}>
-      <div
-        role="img"
-        aria-label={`Espacio para foto: ${item.label} (por reemplazar)`}
-        className="flex size-full flex-col items-center justify-center gap-2 p-4 text-center"
+    <li className={item.span}>
+      <button
+        type="button"
+        onClick={onOpen}
+        aria-label={`Ver foto en grande: ${item.label}`}
+        className={`group relative block size-full cursor-zoom-in overflow-hidden rounded-[1.75rem] border-4 bg-noche shadow-[0_14px_30px_-14px_rgb(74_44_29/0.55)] ${item.border}`}
       >
+        <img
+          src={item.src}
+          alt={item.alt}
+          width={item.width}
+          height={item.height}
+          loading="lazy"
+          decoding="async"
+          className="absolute inset-0 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 group-focus-visible:scale-105"
+          style={{ objectPosition: item.objectPosition }}
+        />
         <span
           aria-hidden="true"
-          className="absolute inset-0 transition-transform duration-500 group-hover:scale-110"
-          style={{ backgroundImage: pattern, backgroundSize: '44px 44px' }}
+          className="absolute inset-x-0 bottom-0 h-3/5 bg-linear-to-t from-noche/90 via-noche/45 to-transparent"
         />
-        <Icon aria-hidden="true" className="relative size-9 transition-transform duration-300 group-hover:-rotate-6 sm:size-11" />
-        <span aria-hidden="true" className="relative font-display text-xl tracking-wide sm:text-2xl">
-          {item.label}
+        <span
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-[clamp(0.75rem,1.4vw,1.25rem)] text-left text-crema"
+        >
+          <span className="font-display text-h3 tracking-wide">{item.label}</span>
+          <Expand className="size-5 shrink-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100" />
         </span>
-        <span aria-hidden="true" className="relative inline-flex items-center gap-1 rounded-full bg-noche/75 px-2.5 py-1 text-xs font-bold whitespace-nowrap text-crema">
-          <Camera className="size-3.5" />
-          Foto por reemplazar
-        </span>
-      </div>
+      </button>
     </li>
   )
 }
 
 export default function Gallery() {
+  const [abierta, setAbierta] = useState(null)
+
   return (
     <section id="galeria" aria-labelledby="galeria-titulo" className="seccion bg-crema">
       <div className="contenedor">
@@ -52,15 +52,19 @@ export default function Gallery() {
           id="galeria-titulo"
           eyebrow="Galería"
           title="Así se vive La Tencha"
-          subtitle="Espacios listos para las fotos del lugar, la comida y los eventos."
+          subtitle="Haz clic en una foto para verla en grande."
         />
 
-        <ul className="mt-12 grid w-full grid-flow-dense auto-rows-[9rem] grid-cols-2 gap-3 sm:auto-rows-[11rem] sm:gap-4 md:grid-cols-4 lg:auto-rows-[13rem]">
-          {galleryItems.map((item) => (
-            <GalleryTile key={item.id} item={item} />
+        <ul className="mt-[clamp(1.25rem,3vh,3rem)] grid w-full grid-flow-dense auto-rows-[clamp(8rem,min(15vw,26vh),17rem)] grid-cols-2 gap-[clamp(0.6rem,1.2vw,1rem)] md:grid-cols-4 xl:grid-cols-6">
+          {fotosGaleria.map((item, i) => (
+            <GalleryTile key={item.id} item={item} onOpen={() => setAbierta(i)} />
           ))}
         </ul>
       </div>
+
+      {abierta !== null && (
+        <Visor items={fotosGaleria} startIndex={abierta} label="Galería de fotos de La Tencha" onClose={() => setAbierta(null)} />
+      )}
     </section>
   )
 }

@@ -42,7 +42,7 @@ export const paginasCarta = cartaCompleta.map((pagina, i) => ({
 export const encuadres = {
   [fotos.fachada]: '50% 42%',
   [fotos.botana]: '50% 68%',
-  [fotos.quesoFundido]: '62% 80%',
+  [fotos.quesoFundido]: '70% 86%',
   [fotos.barra]: '60% 66%',
   [fotos.servicio]: '46% 58%',
   [fotos.coctel]: '48% 58%',
