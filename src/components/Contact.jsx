@@ -61,9 +61,10 @@ export default function Contact() {
             eyebrow="Contacto"
             title="Ven a visitarnos"
             align="left"
-            subtitle="Ubicación, horario y redes. Toda la información de esta sección es de ejemplo."
+            subtitle="Estamos en Tecate, Baja California. La dirección exacta, el horario y los enlaces están por confirmar."
           />
 
+          <div className="grid gap-4 xl:grid-cols-2">
           <InfoCard icon={MapPin} title="Dirección" iconColor="bg-rosa-profundo text-white">
             <address className="not-italic">
               {ADDRESS.line1}
@@ -73,16 +74,17 @@ export default function Contact() {
           </InfoCard>
 
           <InfoCard icon={Clock} title="Horario" iconColor="bg-amarillo text-noche">
-            <dl className="grid gap-x-4 gap-y-1 min-[400px]:grid-cols-[auto_1fr]">
+            <dl className="grid gap-y-1">
               {SCHEDULE.map((row) => (
                 <div key={row.days} className="contents">
                   <dt className="font-semibold">{row.days}</dt>
-                  <dd className="whitespace-nowrap">{row.hours}</dd>
+                  <dd className="mb-1 whitespace-nowrap">{row.hours}</dd>
                 </div>
               ))}
             </dl>
             <p className="mt-2 text-small font-semibold text-rosa-profundo">Horario por confirmar</p>
           </InfoCard>
+          </div>
 
           <div className="grid gap-3 pt-2 sm:grid-cols-2">
             <Button icon={WhatsAppIcon} size="lg" className="sm:col-span-2">

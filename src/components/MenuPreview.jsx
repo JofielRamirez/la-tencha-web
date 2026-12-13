@@ -45,7 +45,7 @@ function MenuCard({ item }) {
         </div>
 
         <div className="flex flex-1 flex-col gap-1.5 p-[clamp(0.9rem,1.3vw,1.3rem)]">
-          <div className="flex items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
             <span className={`rounded-full px-3 py-1 text-eyebrow font-extrabold tracking-wider whitespace-nowrap uppercase ${estilo.chip}`}>
               {item.categoria}
             </span>
