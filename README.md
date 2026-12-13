@@ -66,22 +66,40 @@ Los tokens están en `src/styles/index.css`, dentro de `@theme`, y se usan como 
 - **Contraste:** sobre amarillo, naranja, turquesa y azul cielo el texto va en `noche`; el texto blanco
   pequeño va sobre `rosa-profundo` o `morado`.
 
+## Layout fluido
+
+- Contenedor único `contenedor`: `width: min(92vw, 1440px)` con padding lateral `clamp(1rem, 4vw, 3rem)`.
+- Utilidad `seccion`: `padding-block: clamp(4rem, 8vh, 7rem)`.
+- Tipografía fluida definida una sola vez en `@theme` (`src/styles/index.css`): `text-hero`, `text-h2`,
+  `text-h3`, `text-lead`, `text-body`, `text-btn`, `text-small`, `text-eyebrow`, `text-logo`, `text-display`.
+- Reset base explícito para que Edge y Chrome rendericen igual.
+- Verificado en 375, 768, 1024, 1366×768, 1536×864, 1920×1080 y 2560×1440: el hero mide exactamente
+  el alto de la ventana y en 1366×768 ninguna sección pasa del alto de la pantalla.
+
 ## Comportamiento de la propuesta
 
-- Los enlaces del navbar y del footer hacen scroll suave a su sección.
-- Todos los botones (Reservar, Ver menú, Cómo llegar, WhatsApp, redes, etc.) muestran el toast
-  "Próximamente 🌮". Es el comportamiento por defecto del componente `Button` cuando no recibe `onClick`.
-- Si `public/img/fachada.jpg` no existe, el hero muestra un fondo rosa mexicano de respaldo.
+- Los enlaces del navbar y del footer, y el botón "Ver menú", hacen scroll suave a su sección.
+- "Ver carta completa" y las fotos de la galería abren el visor propio (`Visor.jsx`): flechas,
+  miniaturas, Esc, clic fuera, swipe, foco atrapado y bloqueo de scroll.
+- El resto de los botones (Reservar, Cómo llegar, WhatsApp, redes, Más información) muestran el toast
+  "Próximamente 🌮". Es el comportamiento por defecto de `Button` cuando no recibe `onClick` ni `href`.
+- Si `public/img/fachada.jpg` (foto en alta resolución para el hero) no existe, el hero muestra el fondo
+  rosa mexicano de respaldo.
+
+## Datos reales del cliente
+
+- `src/data/menuReal.js`: negocio, fotos, páginas de la carta, destacados y menú completo.
+- `src/data/imagenes.js`: medidas, textos alternativos y encuadre (`object-position`) de cada imagen.
+- `public/img/fotos/` y `public/img/carta/`: fotos y las 6 páginas de la carta física.
 
 ## Pendientes de contenido real
 
-- `public/img/fachada.jpg`: foto de la fachada para el hero
-- Textos de Nosotros y subtítulo del hero
-- Menú: nombres, descripciones, precios y categorías (`src/data/menu.js`)
-- Galería: fotos reales y su texto alternativo (`src/data/gallery.js`)
-- Eventos y promociones (`src/data/events.js`)
-- Dirección exacta, horario y mapa embebido (`src/components/Contact.jsx`)
+- Foto de la fachada en alta resolución para el fondo del hero (`public/img/fachada.jpg`)
+- Historia del lugar (sección Nosotros)
+- Dirección exacta, horario, teléfono y mapa embebido (`src/components/Contact.jsx`)
 - Enlaces reales de WhatsApp, Facebook e Instagram
+- Eventos y promociones (`src/data/events.js`)
+- Confirmar precios y descripciones de la carta (`src/data/menuReal.js`)
 - Flujo real de reservaciones
 
 ## Subir el repositorio a GitHub (a mano)
