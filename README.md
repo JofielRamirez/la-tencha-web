@@ -31,10 +31,12 @@ public/
   favicon.svg         "T" en rosa mexicano
   img/                aquí va fachada.jpg (la pone el cliente)
 src/
-  components/         Navbar, Hero, About, MenuPreview, Gallery, Events, Contact,
-                      Footer, Toast, PapelPicado, Button, SectionTitle y decorativos
-  data/               menu.js, events.js, gallery.js: contenido de ejemplo
+  components/         Navbar, Hero, About, MenuPreview, Gallery, Events, Contact, Footer
+                      Button, SectionTitle, Toast (+ useToast), Logo, SocialIcons
+                      PapelPicado, Foquitos, Talavera, ArchWindow (decorativos)
+  data/               menu.js, events.js, gallery.js, navigation.js: contenido de ejemplo
   styles/index.css    Tailwind, tokens de color y fuentes, animaciones
+  styles/palette.js   colores para SVG y patrón de talavera
   App.jsx             arma la página
 ```
 
@@ -43,6 +45,7 @@ src/
 | Token            | Color     | Uso                              |
 | ---------------- | --------- | -------------------------------- |
 | `rosa-mexicano`  | `#E0287D` | Color principal                  |
+| `rosa-profundo`  | `#C41D6B` | Rosa para fondos con texto blanco pequeño y texto rosa sobre crema (contraste AA) |
 | `morado`         | `#6B3FA0` | Acentos, botones secundarios     |
 | `amarillo`       | `#F7C948` | Acentos (texto oscuro encima)    |
 | `naranja`        | `#F28C28` | Acentos                          |
@@ -53,8 +56,22 @@ src/
 | `crema`          | `#FFF6EA` | Fondos claros                    |
 
 Los tokens están en `src/styles/index.css`, dentro de `@theme`, y se usan como clases de Tailwind
-(`bg-rosa-mexicano`, `text-noche`, etc.). Las animaciones se apagan cuando el sistema tiene activado
-`prefers-reduced-motion`.
+(`bg-rosa-mexicano`, `text-noche`, etc.). Los SVG decorativos toman los mismos colores de
+`src/styles/palette.js`.
+
+- **Tipografía:** Lilita One para títulos y Nunito para texto.
+- **Logo:** se arma en texto (`Logo.jsx`), con cada letra de un color, como el letrero de la fachada.
+- **Decorativos propios (SVG/CSS):** papel picado, franja de talavera, foquitos, ventana en arco con balcón.
+- **Movimiento:** las animaciones se apagan cuando el sistema tiene activado `prefers-reduced-motion`.
+- **Contraste:** sobre amarillo, naranja, turquesa y azul cielo el texto va en `noche`; el texto blanco
+  pequeño va sobre `rosa-profundo` o `morado`.
+
+## Comportamiento de la propuesta
+
+- Los enlaces del navbar y del footer hacen scroll suave a su sección.
+- Todos los botones (Reservar, Ver menú, Cómo llegar, WhatsApp, redes, etc.) muestran el toast
+  "Próximamente 🌮". Es el comportamiento por defecto del componente `Button` cuando no recibe `onClick`.
+- Si `public/img/fachada.jpg` no existe, el hero muestra un fondo rosa mexicano de respaldo.
 
 ## Pendientes de contenido real
 
@@ -66,3 +83,19 @@ Los tokens están en `src/styles/index.css`, dentro de `@theme`, y se usan como 
 - Dirección exacta, horario y mapa embebido (`src/components/Contact.jsx`)
 - Enlaces reales de WhatsApp, Facebook e Instagram
 - Flujo real de reservaciones
+
+## Subir el repositorio a GitHub (a mano)
+
+Con la [CLI de GitHub](https://cli.github.com/):
+
+```bash
+gh auth login
+gh repo create la-tencha-web --private --source=. --remote=origin --push
+```
+
+O sin la CLI: crea un repositorio privado vacío llamado `la-tencha-web` en github.com y luego:
+
+```bash
+git remote add origin https://github.com/<tu-usuario>/la-tencha-web.git
+git push -u origin main
+```
