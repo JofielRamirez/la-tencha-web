@@ -1,1 +1,134 @@
 @import 'tailwindcss';
+
+/* ------------------------------------------------------------------
+   Tokens de La Tencha (inspirados en la fachada)
+   Se usan como clases de Tailwind: bg-rosa-mexicano, text-noche, etc.
+   ------------------------------------------------------------------ */
+@theme {
+  --color-rosa-mexicano: #e0287d;
+  /* Variante más profunda del rosa para fondos con texto blanco pequeño
+     y para texto rosa sobre crema: cumple contraste AA (≥ 4.5:1). */
+  --color-rosa-profundo: #c41d6b;
+  --color-morado: #6b3fa0;
+  --color-amarillo: #f7c948;
+  --color-naranja: #f28c28;
+  --color-turquesa: #1fb5a8;
+  --color-azul-cielo: #7fd3f7;
+  --color-madera: #4a2c1d;
+  --color-noche: #1c1026;
+  --color-crema: #fff6ea;
+  --color-foco: #ffd98a;
+
+  --font-display: 'Lilita One', 'Arial Rounded MT Bold', system-ui, sans-serif;
+  --font-sans: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --animate-papel: papel-sway 4.5s ease-in-out infinite;
+  --animate-foco: foco-twinkle 3.2s ease-in-out infinite;
+  --animate-toast: toast-in 260ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+
+  @keyframes papel-sway {
+    0%,
+    100% {
+      transform: rotate(-3deg);
+    }
+    50% {
+      transform: rotate(3deg);
+    }
+  }
+
+  @keyframes foco-twinkle {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    45% {
+      opacity: 0.55;
+    }
+    55% {
+      opacity: 0.95;
+    }
+  }
+
+  @keyframes toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+}
+
+/* ------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-crema font-sans text-noche antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-normal tracking-wide;
+  }
+
+  /* Focus visible y consistente: morado sobre fondos claros, amarillo sobre oscuros */
+  :focus-visible {
+    outline: 3px solid var(--color-morado);
+    outline-offset: 3px;
+    border-radius: 0.5rem;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: var(--color-amarillo);
+  }
+
+  ::selection {
+    background: var(--color-amarillo);
+    color: var(--color-noche);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Utilidades propias
+   ------------------------------------------------------------------ */
+
+/* Letras del letrero: relleno de color con contorno, como pintura sobre la fachada */
+@utility letrero {
+  font-family: var(--font-display);
+  paint-order: stroke fill;
+  -webkit-text-stroke: 0.14em var(--letrero-borde, var(--color-noche));
+  letter-spacing: 0.02em;
+}
+
+/* Contorno para texto display grande sobre fotos */
+@utility sombra-letrero {
+  text-shadow:
+    0 3px 0 rgb(28 16 38 / 0.85),
+    0 10px 30px rgb(28 16 38 / 0.45);
+}
+
+/* ------------------------------------------------------------------
+   Movimiento reducido: se apagan todas las animaciones decorativas
+   ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
